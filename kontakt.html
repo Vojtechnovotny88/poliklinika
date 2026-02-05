@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | Dono Medical – Přihláška pro lékaře</title>
+    <meta name="description" content="Máte zájem o spolupráci s Dono Medical? Vyplňte přihlášku a ozveme se vám.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-light: #3B82F6;
+            --primary-dark: #1D4ED8;
+            --accent: #06B6D4;
+            --accent-light: #A5F3FC;
+            --bg-cream: #F0F9FF;
+            --bg-light: #E0F2FE;
+            --text-dark: #0F172A;
+            --text-muted: #475569;
+            --white: #FFFFFF;
+            --shadow-soft: 0 4px 20px rgba(37, 99, 235, 0.1);
+            --shadow-medium: 0 8px 40px rgba(37, 99, 235, 0.15);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --error: #DC3545;
+            --success: #10B981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 251, 245, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(13, 79, 79, 0.08);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 50px;
+        }
+
+        .header-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            border: 2px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .header-back:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Main */
+        main {
+            padding: 8rem 2rem 4rem;
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .contact-header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Selected Specialty Badge */
+        .selected-specialty {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent-light);
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .selected-specialty svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-medium);
+            padding: 3rem;
+            position: relative;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2563EB, #06B6D4);
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--bg-light);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .form-section-title svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        label .required {
+            color: var(--error);
+        }
+
+        input, select, textarea {
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--bg-light);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 79, 79, 0.1);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #A0A0A0;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%235A5A5A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px;
+            padding-right: 2.5rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Checkbox styles */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-cream);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .checkbox-item:hover {
+            background: var(--bg-light);
+        }
+
+        .checkbox-item:has(input:checked) {
+            background: var(--accent-light);
+            border-color: var(--accent);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-item span {
+            font-size: 0.95rem;
+        }
+
+        /* Radio group */
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: var(--bg-cream);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .radio-item:hover {
+            background: var(--bg-light);
+        }
+
+        .radio-item:has(input:checked) {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .radio-item input[type="radio"] {
+            display: none;
+        }
+
+        /* Submit Button */
+        .submit-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--bg-light);
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 1.25rem 2rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover svg {
+            transform: translateX(5px);
+        }
+
+        .privacy-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke: var(--white);
+        }
+
+        .success-message h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .success-message p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .success-message a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .success-message a:hover {
+            background: var(--primary-light);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            background: var(--text-dark);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+        }
+
+        .footer-logo {
+            height: 40px;
+            margin-bottom: 1rem;
+            filter: brightness(0) invert(1);
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .header-back span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html">
+                <img src="https://modulive.cz/wp-content/uploads/2026/02/Logo-poliklinika.png" alt="Dono Medical" class="logo">
+            </a>
+            <a href="index.html" class="header-back">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Zpět na obory</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="contact-container">
+            <div class="contact-header">
+                <h1>Přihláška ke spolupráci</h1>
+                <p>Vyplňte formulář a my se vám ozveme do 48 hodin. Všechny informace jsou důvěrné.</p>
+                <div class="selected-specialty" id="selectedSpecialty" style="display: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span id="specialtyName">Vybraný obor</span>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form id="contactForm" action="https://formspree.io/f/mreazpbl" method="POST">
+                    
+                    <!-- Osobní údaje -->
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Osobní údaje
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Jméno a příjmení <span class="required">*</span></label>
+                                <input type="text" id="name" name="jmeno" required placeholder="MUDr. Jan Novák">
+                            </div>
+                            <div class="form-group">
+                                <label for="title">Titul</label>
+                                <select id="title" name="titul">
+                                    <option value="">Vyberte titul</option>
+                                    <option value="MUDr.">MUDr.</option>
+                                    <option value="MDDr.">MDDr.</option>
+                                    <option value="Mgr.">Mgr.</option>
+                                    <option value="PhDr.">PhDr.</option>
+                                    <option value="Bc.">Bc.</option>
+                                    <option value="Jiný">Jiný</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">E-mail <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="jan.novak@email.cz">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Telefon <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="telefon" required placeholder="+420 123 456 789">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Odbornost -->
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            Odbornost a zkušenosti
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Obor / Specializace <span class="required">*</span></label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Gastroenterologie">
+                                        <span>Gastroenterologie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Anesteziologie">
+                                        <span>Anesteziologie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Ortopedie">
+                                        <span>Ortopedie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Urologie">
+                                        <span>Urologie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Neurologie">
+                                        <span>Neurologie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="ORL">
+                                        <span>ORL</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Rehabilitace">
+                                        <span>Rehabilitace</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Dermatologie">
+                                        <span>Dermatologie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Chirurgie">
+                                        <span>Chirurgie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Estetická medicína">
+                                        <span>Estetická medicína</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Diabetologie">
+                                        <span>Diabetologie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Imunoalergologie">
+                                        <span>Imunoalergologie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Pneumologie">
+                                        <span>Pneumologie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Dětská psychologie">
+                                        <span>Dětská psychologie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Psychologie">
+                                        <span>Psychologie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Psychiatrie">
+                                        <span>Psychiatrie</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Zubní lékařství">
+                                        <span>Zubní lékařství</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="obor[]" value="Zdravotní sestra">
+                                        <span>Zdravotní sestra</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="experience">Délka praxe <span class="required">*</span></label>
+                                <select id="experience" name="delka_praxe" required>
+                                    <option value="">Vyberte</option>
+                                    <option value="Student / absolvent">Student / absolvent</option>
+                                    <option value="Do 2 let">Do 2 let</option>
+                                    <option value="2-5 let">2–5 let</option>
+                                    <option value="5-10 let">5–10 let</option>
+                                    <option value="10-20 let">10–20 let</option>
+                                    <option value="Více než 20 let">Více než 20 let</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="attestation">Stav atestace <span class="required">*</span></label>
+                                <select id="attestation" name="atestace" required>
+                                    <option value="">Vyberte</option>
+                                    <option value="Bez atestace">Bez atestace</option>
+                                    <option value="V přípravě na atestaci">V přípravě na atestaci</option>
+                                    <option value="Atestace I. stupně">Atestace I. stupně</option>
+                                    <option value="Atestace II. stupně">Atestace II. stupně</option>
+                                    <option value="Specializovaná způsobilost">Specializovaná způsobilost</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="currentJob">Aktuální zaměstnání</label>
+                                <input type="text" id="currentJob" name="aktualni_zamestnani" placeholder="Název nemocnice / kliniky / praxe">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Časové možnosti -->
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            Časové možnosti a forma spolupráce
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Preferované dny <span class="required">*</span></label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="dny[]" value="Pondělí">
+                                        <span>Pondělí</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="dny[]" value="Úterý">
+                                        <span>Úterý</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="dny[]" value="Středa">
+                                        <span>Středa</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="dny[]" value="Čtvrtek">
+                                        <span>Čtvrtek</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="dny[]" value="Pátek">
+                                        <span>Pátek</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="dny[]" value="Flexibilní">
+                                        <span>Flexibilní</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="availability">Kolik dní týdně můžete pracovat? <span class="required">*</span></label>
+                                <select id="availability" name="pocet_dni" required>
+                                    <option value="">Vyberte</option>
+                                    <option value="1 den">1 den týdně</option>
+                                    <option value="2 dny">2 dny týdně</option>
+                                    <option value="3 dny">3 dny týdně</option>
+                                    <option value="4 dny">4 dny týdně</option>
+                                    <option value="5 dní">5 dní týdně (plný úvazek)</option>
+                                    <option value="Dohodou">Dohodou</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="startDate">Kdy můžete nastoupit?</label>
+                                <select id="startDate" name="nastup">
+                                    <option value="">Vyberte</option>
+                                    <option value="Ihned">Ihned</option>
+                                    <option value="Do 1 měsíce">Do 1 měsíce</option>
+                                    <option value="Do 3 měsíců">Do 3 měsíců</option>
+                                    <option value="Po dohodě">Po dohodě</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Preferovaná forma spolupráce <span class="required">*</span></label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="forma_spoluprace" value="HPP" required>
+                                        <span>Zaměstnanecký poměr (HPP)</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="forma_spoluprace" value="DPP/DPČ">
+                                        <span>DPP / DPČ</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="forma_spoluprace" value="IČO">
+                                        <span>Na IČO</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="forma_spoluprace" value="Dohodou">
+                                        <span>Dohodou</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Doplňující informace -->
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+                            Doplňující informace
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="message">Zpráva / poznámka</label>
+                                <textarea id="message" name="zprava" placeholder="Napište nám cokoliv, co byste rádi sdělili – vaše očekávání, dotazy, nebo třeba informaci o speciálních dovednostech..."></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="source">Jak jste se o nás dozvěděl/a?</label>
+                                <select id="source" name="zdroj">
+                                    <option value="">Vyberte</option>
+                                    <option value="Facebook">Facebook reklama</option>
+                                    <option value="Instagram">Instagram</option>
+                                    <option value="LinkedIn">LinkedIn</option>
+                                    <option value="Doporučení">Doporučení od kolegy</option>
+                                    <option value="Google">Vyhledávač Google</option>
+                                    <option value="Jiné">Jiné</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hidden field for pre-selected specialty -->
+                    <input type="hidden" name="predvybrany_obor" id="preselectedSpecialty">
+
+                    <div class="submit-section">
+                        <button type="submit" class="submit-btn">
+                            Odeslat přihlášku
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                        <p class="privacy-note">Odesláním formuláře souhlasíte se zpracováním osobních údajů pro účely náboru.</p>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <h2>Děkujeme za váš zájem!</h2>
+                    <p>Vaši přihlášku jsme přijali. Ozveme se vám nejpozději do 48 hodin.</p>
+                    <a href="index.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        Zpět na hlavní stránku
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <img src="https://modulive.cz/wp-content/uploads/2026/02/Logo-poliklinika.png" alt="Dono Medical" class="footer-logo">
+        <p>&copy; 2026 Dono Medical. Všechna práva vyhrazena.</p>
+    </footer>
+
+    <script>
+        // Map URL parameters to checkbox values
+        const specialtyMap = {
+            'gastroenterologie': 'Gastroenterologie',
+            'anesteziologie': 'Anesteziologie',
+            'ortopedie': 'Ortopedie',
+            'urologie': 'Urologie',
+            'neurologie': 'Neurologie',
+            'orl': 'ORL',
+            'rehabilitace': 'Rehabilitace',
+            'dermatologie': 'Dermatologie',
+            'chirurgie': 'Chirurgie',
+            'esteticka-medicina': 'Estetická medicína',
+            'diabetologie': 'Diabetologie',
+            'imunoalergologie': 'Imunoalergologie',
+            'pneumologie': 'Pneumologie',
+            'detska-psychologie': 'Dětská psychologie',
+            'psychologie': 'Psychologie',
+            'psychiatrie': 'Psychiatrie',
+            'zubni-lekarstvi': 'Zubní lékařství'
+        };
+
+        // Check for pre-selected specialty from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const preselectedObor = urlParams.get('obor');
+        
+        if (preselectedObor && specialtyMap[preselectedObor]) {
+            const specialtyValue = specialtyMap[preselectedObor];
+            
+            // Show badge
+            document.getElementById('selectedSpecialty').style.display = 'inline-flex';
+            document.getElementById('specialtyName').textContent = specialtyValue;
+            
+            // Set hidden field
+            document.getElementById('preselectedSpecialty').value = specialtyValue;
+            
+            // Check the corresponding checkbox
+            const checkboxes = document.querySelectorAll('input[name="obor[]"]');
+            checkboxes.forEach(checkbox => {
+                if (checkbox.value === specialtyValue) {
+                    checkbox.checked = true;
+                }
+            });
+        }
+
+        // Form submission handling
+        const form = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    form.style.display = 'none';
+                    successMessage.classList.add('show');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    alert('Při odesílání došlo k chybě. Zkuste to prosím znovu.');
+                }
+            } catch (error) {
+                alert('Při odesílání došlo k chybě. Zkuste to prosím znovu.');
+            }
+        });
+    </script>
+</body>
+</html>
